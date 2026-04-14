@@ -80,9 +80,12 @@ async function toggleDone(event) {
   let checkbox = event.target;
   let id = checkbox.dataset['id'];//get id from data attribute
 
-  let result = await sendRequest(`${server}/todos/${id}/done`, 'PUT');
+  let done = checkbox.checked;//returns true if the checkbox is checked
+  let result = await sendRequest(`${server}/todo/${id}`, 'PUT', {done: done});
 
-  toast(result.message);
+  let message = done ? 'Done!' : 'Not Done!';
+
+  toast(message);
 }
 
 async function deleteTodo(id) {
